@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi San Valentín</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+.card-box{
+background:#ffc0cb;
+width:350px;
+padding:40px 20px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 20px 40px rgba(0,0,0,0.15);
+position:relative;
+transition:0.5s;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+color:#c9184a;
+font-size:2.5rem;
+margin-bottom:25px;
+}
+
+.buttons{
+position:relative;
+height:80px;
+}
+
+button{
+border:none;
+padding:12px 25px;
+font-size:1.2rem;
+border-radius:30px;
+cursor:pointer;
+transition:0.3s;
+position:absolute;
+}
+
+#yes{
+background:#d00000;
+color:white;
+left:40px;
+}
+
+#no{
+background:white;
+color:#d00000;
+right:40px;
+}
+
+.letter-container{
+display:none;
+position:absolute;
+inset:0;
+background:white;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:fadeIn 1s ease forwards;
+}
+
+.letter{
+width:300px;
+height:200px;
+background:#fff0f5;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+transform:scaleY(0);
+transform-origin:top;
+transition:0.8s ease;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.message{
+font-family:'Great Vibes',cursive;
+color:#c9184a;
+font-size:1.6rem;
+display:none;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+background:red;
+top:-10px;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(100vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="card-box" id="mainBox">
+<h1>¿Quieres ser mi San Valentín?</h1>
+<div class="buttons">
+<button id="yes">SÍ 💖</button>
+<button id="no">NO 😢</button>
+</div>
+
+<div class="letter-container" id="letterContainer">
+<div class="letter" id="letter">
+<div class="message" id="message">
+Te amo mucho mi amorr 💖<br>
+Sabía que diríass que síiiiii,<br>
+siempre serás mi mujer hermosa 💌
+</div>
+</div>
+</div>
+
+</div>
+
+<script>
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const mainBox=document.getElementById("mainBox");
+const letterContainer=document.getElementById("letterContainer");
+const letter=document.getElementById("letter");
+const message=document.getElementById("message");
+
+let moveCount=0;
+
+no.addEventListener("click",()=>{
+moveCount++;
+
+if(moveCount===1){
+no.style.top=Math.random()*40+"px";
+no.style.left=Math.random()*200+"px";
+}
+else if(moveCount===2){
+no.style.top="0px";
+no.style.right="40px";
+}
+else{
+let yesSize=1+moveCount*0.2;
+yes.style.transform="scale("+yesSize+")";
+no.style.transform="scale("+(1-0.2*moveCount)+")";
+
+if(1-0.2*moveCount<=0){
+no.style.display="none";
+}
+}
+});
+
+yes.addEventListener("click",()=>{
+mainBox.style.background="white";
+letterContainer.style.display="flex";
+
+setTimeout(()=>{
+letter.style.transform="scaleY(1)";
+},300);
+
+setTimeout(()=>{
+message.style.display="block";
+createConfetti();
+},1000);
+});
+
+function createConfetti(){
+for(let i=0;i<80;i++){
+const conf=document.createElement("div");
+conf.classList.add("confetti");
+conf.style.left=Math.random()*100+"%";
+conf.style.background=["#ff4d6d","#ff8fab","#c9184a","#d00000"][Math.floor(Math.random()*4)];
+conf.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(conf);
+setTimeout(()=>conf.remove(),3000);
+}
+}
+</script>
+
+</body>
+</html>
